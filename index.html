@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="بوعصاب للسفر و السياحة - حجز فنادق، طيران، رحلات سياحية، تأشيرات | Bouassab Travel - Hôtels, Vols, Circuits, Visas">
+<title>بوعصاب للسفر و السياحة | Bouassab Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ocean: #0a4f7a;
+  --sky: #1a8cbf;
+  --aqua: #00c4cc;
+  --sand: #f5f0e8;
+  --gold: #e8a020;
+  --white: #ffffff;
+  --dark: #0d1b2a;
+  --muted: #5a7080;
+  --wa: #25d366;
+  --radius: 16px;
+  --shadow: 0 8px 40px rgba(10,79,122,0.13);
+  --shadow-lg: 0 20px 60px rgba(10,79,122,0.22);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Cairo',sans-serif;
+  background:var(--white);
+  color:var(--dark);
+  direction:rtl;
+  overflow-x:hidden;
+}
+body.fr { direction:ltr; }
+
+/* Language visibility */
+.ar      { display:block;  }
+.fr-text { display:none;   }
+body.fr .ar      { display:none;  }
+body.fr .fr-text { display:block; }
+.ar-i { display:inline; }
+.fr-i { display:none;   }
+body.fr .ar-i { display:none;   }
+body.fr .fr-i { display:inline; }
+
+/* Lang bar */
+.lang-bar {
+  background:var(--ocean);
+  padding:8px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:1000;
+}
+.logo-sm { color:var(--white); font-weight:700; font-size:1rem; direction:ltr; }
+.lang-toggle {
+  display:flex; gap:6px;
+  background:rgba(255,255,255,.12);
+  border-radius:30px; padding:4px;
+}
+.lang-btn {
+  border:none; background:transparent;
+  color:rgba(255,255,255,.7);
+  font-family:'Cairo',sans-serif;
+  font-size:.82rem; font-weight:600;
+  padding:5px 14px; border-radius:24px;
+  cursor:pointer; transition:all .3s;
+}
+.lang-btn.active { background:var(--gold); color:var(--dark); }
+
+/* Urgency */
+.urgency-bar {
+  background:linear-gradient(90deg,var(--gold),#f0b840,var(--gold));
+  background-size:200% 100%;
+  animation:shimmer 3s ease infinite;
+  padding:12px 24px; text-align:center;
+  font-weight:700; color:var(--dark); font-size:.9rem;
+}
+@keyframes shimmer{0%,100%{background-position:0%}50%{background-position:100%}}
+
+/* Hero */
+.hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center; overflow:hidden;
+  background:linear-gradient(135deg,var(--ocean) 0%,#0d2d45 40%,#0a1a28 100%);
+}
+.hero-dots {
+  position:absolute; inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+.plane {
+  position:absolute; font-size:3rem; opacity:.15; top:20%;
+  animation:fly 16s linear infinite;
+}
+@keyframes fly{0%{left:-100px;opacity:0}5%{opacity:.15}95%{opacity:.15}100%{left:110%;opacity:0}}
+.hero-content {
+  position:relative; z-index:2;
+  max-width:900px; margin:0 auto;
+  padding:80px 24px 60px; text-align:center;
+}
+.badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(232,160,32,.18);
+  border:1px solid rgba(232,160,32,.4);
+  color:var(--gold); padding:7px 20px; border-radius:30px;
+  font-size:.85rem; font-weight:700; margin-bottom:28px;
+  animation:fadeDown .7s ease both;
+}
+.hero-title {
+  font-size:clamp(2rem,6vw,3.8rem); font-weight:900;
+  color:var(--white); line-height:1.25; margin-bottom:14px;
+  animation:fadeDown .7s .15s ease both;
+}
+.hero-title .accent { color:var(--aqua); }
+.hero-sub {
+  font-size:clamp(.95rem,2.5vw,1.2rem);
+  color:rgba(255,255,255,.72);
+  max-width:580px; margin:0 auto 36px; line-height:1.8;
+  animation:fadeDown .7s .3s ease both;
+}
+.hero-ctas {
+  display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+  animation:fadeDown .7s .45s ease both;
+}
+.btn-wa {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--wa); color:var(--white);
+  padding:15px 32px; border-radius:50px;
+  font-weight:700; font-size:1rem; text-decoration:none;
+  transition:all .3s; box-shadow:0 4px 24px rgba(37,211,102,.4);
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(37,211,102,.55);}
+.btn-outline {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; color:var(--white);
+  padding:14px 28px; border-radius:50px;
+  font-weight:600; font-size:.95rem; text-decoration:none;
+  border:2px solid rgba(255,255,255,.35); transition:all .3s;
+}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);}
+.hero-stats {
+  display:flex; justify-content:center; gap:40px; flex-wrap:wrap;
+  margin-top:56px; padding-top:40px;
+  border-top:1px solid rgba(255,255,255,.1);
+  animation:fadeUp .7s .6s ease both;
+}
+.stat{text-align:center;}
+.stat-num{font-size:2rem;font-weight:900;color:var(--aqua);display:block;}
+.stat-label{font-size:.8rem;color:rgba(255,255,255,.55);margin-top:2px;}
+
+/* Sections */
+section{padding:80px 20px;}
+.container{max-width:1140px;margin:0 auto;}
+.section-tag {
+  display:inline-block;
+  background:rgba(0,196,204,.12); color:var(--sky);
+  font-size:.78rem; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; padding:5px 16px; border-radius:20px; margin-bottom:14px;
+}
+.section-title{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;color:var(--dark);line-height:1.2;}
+.section-title .accent{color:var(--sky);}
+.section-sub{color:var(--muted);font-size:1rem;margin-top:10px;max-width:560px;line-height:1.7;}
+.section-head{margin-bottom:50px;}
+
+/* Services */
+.services{background:var(--sand);}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:24px;
+}
+.svc-card {
+  background:var(--white); border-radius:var(--radius);
+  padding:32px 28px; box-shadow:var(--shadow);
+  transition:all .35s; border:1.5px solid transparent;
+  position:relative; overflow:hidden;
+}
+.svc-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg,var(--sky),var(--aqua));
+  transform:scaleX(0); transition:transform .35s; transform-origin:right;
+}
+body.fr .svc-card::before{transform-origin:left;}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(26,140,191,.15);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-icon {
+  width:60px; height:60px;
+  background:linear-gradient(135deg,rgba(26,140,191,.12),rgba(0,196,204,.08));
+  border-radius:16px; display:flex; align-items:center;
+  justify-content:center; font-size:1.8rem; margin-bottom:20px;
+}
+.svc-name{font-size:1.15rem;font-weight:800;color:var(--dark);margin-bottom:10px;}
+.svc-desc{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:22px;}
+.btn-svc {
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,var(--ocean),var(--sky));
+  color:var(--white); padding:10px 22px;
+  border-radius:30px; font-size:.85rem; font-weight:700;
+  text-decoration:none; transition:all .3s;
+}
+.btn-svc:hover{transform:scale(1.04);box-shadow:0 6px 20px rgba(10,79,122,.3);}
+
+/* Why */
+.why{background:linear-gradient(135deg,var(--ocean) 0%,#0d3355 100%);}
+.why .section-tag{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);}
+.why .section-title{color:var(--white);}
+.why .section-title .accent{color:var(--aqua);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;}
+.why-card {
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius); padding:30px 24px;
+  text-align:center; transition:all .3s;
+}
+.why-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px);}
+.why-icon{font-size:2.4rem;margin-bottom:16px;display:block;}
+.why-title{font-size:1rem;font-weight:800;color:var(--white);margin-bottom:8px;}
+.why-text{font-size:.83rem;color:rgba(255,255,255,.55);line-height:1.65;}
+
+/* How */
+.how{background:var(--white);}
+.steps{display:flex;gap:0;position:relative;flex-wrap:wrap;}
+.steps::before {
+  content:''; position:absolute;
+  top:42px; left:10%; right:10%; height:2px;
+  background:linear-gradient(90deg,var(--aqua),var(--sky)); z-index:0;
+}
+.step{flex:1;min-width:180px;text-align:center;position:relative;z-index:1;padding:0 12px;}
+.step-num {
+  width:84px; height:84px;
+  background:linear-gradient(135deg,var(--ocean),var(--sky));
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem; color:var(--white); margin:0 auto 20px;
+  box-shadow:0 6px 24px rgba(10,79,122,.3);
+}
+.step-title{font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:8px;}
+.step-text{font-size:.83rem;color:var(--muted);line-height:1.65;}
+
+/* Testimonials */
+.testimonials{background:var(--sand);}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.testi-card {
+  background:var(--white); border-radius:var(--radius);
+  padding:28px; box-shadow:var(--shadow); position:relative;
+}
+.testi-card::before {
+  content:'"'; position:absolute; top:14px; right:22px;
+  font-size:4rem; color:var(--aqua); opacity:.25; font-family:serif; line-height:1;
+}
+body.fr .testi-card::before{right:auto;left:22px;}
+.stars{color:var(--gold);font-size:1.1rem;margin-bottom:12px;}
+.testi-text{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:18px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar {
+  width:44px; height:44px; border-radius:50%;
+  background:linear-gradient(135deg,var(--sky),var(--aqua));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; font-weight:800; color:var(--white); flex-shrink:0;
+}
+.testi-name{font-weight:800;color:var(--dark);font-size:.9rem;}
+.testi-loc{font-size:.78rem;color:var(--muted);}
+
+/* Contact */
+.contact{background:var(--white);}
+.contact-box {
+  background:linear-gradient(135deg,var(--ocean) 0%,#0d3355 100%);
+  border-radius:24px; padding:60px 40px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.contact-box .section-tag{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);}
+.contact-box .section-title{color:var(--white);margin-bottom:12px;}
+.contact-box .section-sub{color:rgba(255,255,255,.6);margin:0 auto 36px;}
+.contact-items{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;}
+.contact-item {
+  display:flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+  padding:12px 22px; border-radius:50px;
+  color:var(--white); font-size:.88rem; font-weight:600;
+  text-decoration:none; transition:all .3s;
+}
+.contact-item:hover{background:rgba(255,255,255,.15);transform:translateY(-2px);}
+.btn-wa-big {
+  display:inline-flex; align-items:center; gap:12px;
+  background:var(--wa); color:var(--white);
+  padding:18px 44px; border-radius:50px;
+  font-weight:800; font-size:1.1rem; text-decoration:none;
+  box-shadow:0 6px 28px rgba(37,211,102,.45); transition:all .3s;
+}
+.btn-wa-big:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(37,211,102,.6);}
+
+/* Footer */
+footer {
+  background:var(--dark); color:rgba(255,255,255,.55);
+  text-align:center; padding:32px 20px; font-size:.83rem;
+}
+footer strong{color:var(--white);}
+footer a{color:var(--aqua);text-decoration:none;}
+
+/* Float WA */
+.float-wa {
+  position:fixed; bottom:28px; left:28px; z-index:9999;
+  width:62px; height:62px; background:var(--wa);
+  border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font-size:1.9rem;
+  box-shadow:0 6px 28px rgba(37,211,102,.55);
+  text-decoration:none;
+  animation:pulse-wa 2.5s ease infinite;
+  transition:transform .2s;
+}
+body.fr .float-wa{left:auto;right:28px;}
+.float-wa:hover{transform:scale(1.1);animation:none;}
+@keyframes pulse-wa{
+  0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.55);}
+  50%{box-shadow:0 6px 28px rgba(37,211,102,.55),0 0 0 14px rgba(37,211,102,.12);}
+}
+
+/* Animations */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* Mobile */
+@media(max-width:768px){
+  .hero-stats{gap:22px;}
+  .steps::before{display:none;}
+  .contact-box{padding:40px 20px;}
+  .btn-wa-big{font-size:.95rem;padding:15px 28px;}
+  .float-wa{width:56px;height:56px;font-size:1.7rem;bottom:20px;left:20px;}
+  body.fr .float-wa{left:auto;right:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Lang bar -->
+<div class="lang-bar">
+  <span class="logo-sm">&#9992; Bouassab Travel</span>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnAr" onclick="setLang('ar')">&#127474;&#127462; العربية</button>
+    <button class="lang-btn" id="btnFr" onclick="setLang('fr')">&#127467;&#127479; Français</button>
+  </div>
+</div>
+
+<!-- Urgency -->
+<div class="urgency-bar">
+  <span class="ar">&#128293; عروض محدودة! احجز الآن واستفد من أفضل الأسعار &mdash; التواصل في أقل من دقيقتين! &#9992;</span>
+  <span class="fr-text">&#128293; Offres limitées ! Réservez maintenant et profitez des meilleurs tarifs &mdash; Contact en moins de 2 minutes ! &#9992;</span>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-dots"></div>
+  <div class="plane">&#9992;</div>
+  <div class="hero-content">
+    <div class="badge">
+      <span>&#11088;</span>
+      <span class="ar">وكالة سفر موثوقة في المغرب</span>
+      <span class="fr-text">Agence de voyage de confiance au Maroc</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="ar">سافر بثقة، <span class="accent">احجز بسهولة</span></span>
+      <span class="fr-text">Voyagez en confiance, <span class="accent">réservez facilement</span></span>
+    </h1>
+    <p class="hero-sub">
+      <span class="ar">بوعصاب للسفر و السياحة — خدمات سفر متكاملة من حجز الفنادق والطيران إلى الرحلات السياحية والتأشيرات. نحن هنا لنجعل سفرك تجربة لا تُنسى.</span>
+      <span class="fr-text">Bouassab Travel — Services de voyage complets : hôtels, vols, circuits touristiques, visas. Nous sommes là pour faire de votre voyage une expérience inoubliable.</span>
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-wa">
+        <span>&#128172;</span>
+        <span class="ar">تواصل معنا الآن</span>
+        <span class="fr-text">Contactez-nous maintenant</span>
+      </a>
+      <a href="#services" class="btn-outline">
+        <span class="ar">&#128269; خدماتنا</span>
+        <span class="fr-text">&#128269; Nos services</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">+500</span>
+        <span class="stat-label ar">عميل راضٍ</span>
+        <span class="stat-label fr-text">Clients satisfaits</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">+50</span>
+        <span class="stat-label ar">وجهة سياحية</span>
+        <span class="stat-label fr-text">Destinations</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label ar">دعم مستمر</span>
+        <span class="stat-label fr-text">Support continu</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">98%</span>
+        <span class="stat-label ar">نسبة الرضا</span>
+        <span class="stat-label fr-text">Taux de satisfaction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag ar">خدماتنا</span>
+      <span class="section-tag fr-text">Nos Services</span>
+      <h2 class="section-title">
+        <span class="ar">كل ما تحتاجه <span class="accent">لرحلة مثالية</span></span>
+        <span class="fr-text">Tout ce qu'il vous faut <span class="accent">pour un voyage parfait</span></span>
+      </h2>
+      <p class="section-sub ar">نقدم لك باقة متكاملة من خدمات السفر بأسعار منافسة وجودة لا تُضاهى</p>
+      <p class="section-sub fr-text">Nous vous offrons une gamme complète de services de voyage à des prix compétitifs et une qualité inégalée</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon">&#127976;</div>
+        <div class="svc-name ar">حجز الفنادق</div>
+        <div class="svc-name fr-text">Réservation d'hôtels</div>
+        <p class="svc-desc ar">أفضل الفنادق العالمية والمحلية بأسعار حصرية. نضمن لك إقامة مريحة في وجهتك.</p>
+        <p class="svc-desc fr-text">Les meilleurs hôtels mondiaux et locaux à des prix exclusifs. Nous garantissons un séjour confortable.</p>
+        <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-svc">
+          <span>&#128172;</span>
+          <span class="ar-i">احجز الآن</span><span class="fr-i">Réserver maintenant</span>
+        </a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">&#9992;</div>
+        <div class="svc-name ar">حجز الطيران</div>
+        <div class="svc-name fr-text">Réservation de vols</div>
+        <p class="svc-desc ar">رحلات جوية لجميع وجهات العالم بأفضل الأسعار. طيران داخلي ودولي متوفر.</p>
+        <p class="svc-desc fr-text">Vols vers toutes les destinations mondiales aux meilleurs prix. Vols domestiques et internationaux disponibles.</p>
+        <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-svc">
+          <span>&#128172;</span>
+          <span class="ar-i">احجز الآن</span><span class="fr-i">Réserver maintenant</span>
+        </a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">&#128506;</div>
+        <div class="svc-name ar">الباقات السياحية</div>
+        <div class="svc-name fr-text">Circuits touristiques</div>
+        <p class="svc-desc ar">باقات سياحية شاملة داخلية ودولية مصممة بعناية لتناسب جميع الميزانيات والأذواق.</p>
+        <p class="svc-desc fr-text">Circuits touristiques complets nationaux et internationaux, conçus pour tous les budgets et goûts.</p>
+        <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-svc">
+          <span>&#128172;</span>
+          <span class="ar-i">اكتشف الباقات</span><span class="fr-i">Découvrir les circuits</span>
+        </a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">&#128203;</div>
+        <div class="svc-name ar">مساعدة في التأشيرة</div>
+        <div class="svc-name fr-text">Assistance visa</div>
+        <p class="svc-desc ar">نساعدك في استخراج تأشيرات السفر لأي دولة مع ضمان سلامة ملفك وسرعة الإنجاز.</p>
+        <p class="svc-desc fr-text">Nous vous aidons à obtenir des visas pour n'importe quel pays, avec garantie de qualité et rapidité.</p>
+        <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-svc">
+          <span>&#128172;</span>
+          <span class="ar-i">اطلب المساعدة</span><span class="fr-i">Demander de l'aide</span>
+        </a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">&#128737;</div>
+        <div class="svc-name ar">التأمين على السفر</div>
+        <div class="svc-name fr-text">Assurance voyage</div>
+        <p class="svc-desc ar">سافر بأمان مع تأمين سفر شامل يغطيك في جميع الظروف والطوارئ خلال رحلتك.</p>
+        <p class="svc-desc fr-text">Voyagez en toute sécurité avec une assurance voyage complète qui vous couvre dans toutes les urgences.</p>
+        <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-svc">
+          <span>&#128172;</span>
+          <span class="ar-i">احصل على تأمين</span><span class="fr-i">Obtenir une assurance</span>
+        </a>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon">&#128656;</div>
+        <div class="svc-name ar">النقل من المطار</div>
+        <div class="svc-name fr-text">Transferts aéroport</div>
+        <p class="svc-desc ar">خدمة نقل مريحة وموثوقة من وإلى المطار. سيارات مكيفة في موعدها دائماً.</p>
+        <p class="svc-desc fr-text">Service de transfert confortable et fiable depuis et vers l'aéroport. Voitures climatisées, toujours à l'heure.</p>
+        <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-svc">
+          <span>&#128172;</span>
+          <span class="ar-i">احجز نقلك</span><span class="fr-i">Réserver un transfert</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center">
+      <span class="section-tag ar">لماذا نحن؟</span>
+      <span class="section-tag fr-text">Pourquoi nous ?</span>
+      <h2 class="section-title">
+        <span class="ar">ثق بنا لأن <span class="accent">رضاك أولويتنا</span></span>
+        <span class="fr-text">Faites-nous confiance car <span class="accent">votre satisfaction est notre priorité</span></span>
+      </h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">&#9889;</span>
+        <div class="why-title ar">استجابة فورية</div>
+        <div class="why-title fr-text">Réponse immédiate</div>
+        <p class="why-text ar">نرد على استفساراتك في دقائق عبر واتساب. لا انتظار، لا تأخير.</p>
+        <p class="why-text fr-text">Nous répondons à vos demandes en quelques minutes via WhatsApp. Pas d'attente, pas de délai.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">&#128176;</span>
+        <div class="why-title ar">أفضل الأسعار</div>
+        <div class="why-title fr-text">Meilleurs prix</div>
+        <p class="why-text ar">نضمن لك أفضل عرض سعر في السوق مع الحفاظ على جودة الخدمة.</p>
+        <p class="why-text fr-text">Nous vous garantissons la meilleure offre du marché tout en maintenant la qualité du service.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">&#127919;</span>
+        <div class="why-title ar">خدمة شخصية</div>
+        <div class="why-title fr-text">Service personnalisé</div>
+        <p class="why-text ar">كل رحلة مختلفة. نصمم لك تجربة سفر تناسب احتياجاتك وميزانيتك تماماً.</p>
+        <p class="why-text fr-text">Chaque voyage est différent. Nous créons une expérience adaptée à vos besoins et votre budget.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">&#128274;</span>
+        <div class="why-title ar">احجز بأمان</div>
+        <div class="why-title fr-text">Réservez en toute sécurité</div>
+        <p class="why-text ar">حجوزات موثوقة ومضمونة. نتعامل مع أكبر شركات الطيران والفنادق العالمية.</p>
+        <p class="why-text fr-text">Réservations fiables et garanties. Nous travaillons avec les plus grandes compagnies aériennes et hôtels.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">&#127757;</span>
+        <div class="why-title ar">وجهات لا محدودة</div>
+        <div class="why-title fr-text">Destinations illimitées</div>
+        <p class="why-text ar">أكثر من 50 وجهة سياحية حول العالم. لأن العالم أكبر من أن تحدوده.</p>
+        <p class="why-text fr-text">Plus de 50 destinations touristiques dans le monde. Parce que le monde est trop grand pour se limiter.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">&#129309;</span>
+        <div class="why-title ar">خبرة ومصداقية</div>
+        <div class="why-title fr-text">Expertise et crédibilité</div>
+        <p class="why-text ar">سنوات من الخبرة في قطاع السياحة وشبكة علاقات واسعة تضمن لك أحسن خدمة.</p>
+        <p class="why-text fr-text">Des années d'expérience dans le tourisme et un vaste réseau pour vous garantir le meilleur service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center">
+      <span class="section-tag ar">كيف نعمل؟</span>
+      <span class="section-tag fr-text">Comment ça marche ?</span>
+      <h2 class="section-title">
+        <span class="ar">احجز رحلتك في <span class="accent">3 خطوات فقط</span></span>
+        <span class="fr-text">Réservez votre voyage en <span class="accent">3 étapes seulement</span></span>
+      </h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">&#128269;</div>
+        <div class="step-title ar">اختر خدمتك</div>
+        <div class="step-title fr-text">Choisissez votre service</div>
+        <p class="step-text ar">استعرض خدماتنا وحدد ما تحتاجه: طيران، فندق، رحلة أو تأشيرة.</p>
+        <p class="step-text fr-text">Parcourez nos services et choisissez ce dont vous avez besoin : vol, hôtel, circuit ou visa.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">&#128172;</div>
+        <div class="step-title ar">تواصل عبر واتساب</div>
+        <div class="step-title fr-text">Contactez via WhatsApp</div>
+        <p class="step-text ar">انقر على زر واتساب وأرسل لنا تفاصيل رحلتك. نرد فوراً!</p>
+        <p class="step-text fr-text">Cliquez sur le bouton WhatsApp et envoyez-nous les détails de votre voyage. Réponse immédiate !</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">&#9989;</div>
+        <div class="step-title ar">أكد حجزك</div>
+        <div class="step-title fr-text">Confirmez votre réservation</div>
+        <p class="step-text ar">نقدم لك أفضل العروض وبمجرد موافقتك نكمل الحجز بسرعة وأمان.</p>
+        <p class="step-text fr-text">Nous vous proposons les meilleures offres et finalisons la réservation rapidement et en toute sécurité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center">
+      <span class="section-tag ar">آراء عملائنا</span>
+      <span class="section-tag fr-text">Avis de nos clients</span>
+      <h2 class="section-title">
+        <span class="ar">ماذا قالوا عنا؟ &#128172;</span>
+        <span class="fr-text">Ce qu'ils disent de nous &#128172;</span>
+      </h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text ar">خدمة ممتازة! حجزت رحلتي إلى تركيا وكان كل شيء منظماً بشكل مثالي. السيد بوعصاب متجاوب جداً والأسعار معقولة. أنصح الجميع!</p>
+        <p class="testi-text fr-text">Service excellent ! J'ai réservé mon voyage en Turquie et tout était parfaitement organisé. M. Bouassab est très réactif et les prix sont très raisonnables. Je recommande à tous !</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ف</div>
+          <div>
+            <div class="testi-name ar">فاطمة بنعلي</div>
+            <div class="testi-name fr-text">Fatima Benali</div>
+            <div class="testi-loc">&#127474;&#127462; Casablanca</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text ar">رحلة العائلة إلى دبي كانت حلماً! الفندق رائع، الرحلة في الموعد، وكل التفاصيل مرتبة بعناية. شكراً بوعصاب للسفر!</p>
+        <p class="testi-text fr-text">Le voyage en famille à Dubaï était un rêve ! L'hôtel magnifique, le vol à l'heure, tous les détails soigneusement organisés. Merci Bouassab Travel !</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ي</div>
+          <div>
+            <div class="testi-name ar">يوسف المنصوري</div>
+            <div class="testi-name fr-text">Youssef El Mansouri</div>
+            <div class="testi-loc">&#127474;&#127462; Tanger</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text ar">ساعدني في الحصول على تأشيرة شنغن في وقت قياسي! الملف كان متكاملاً والنتيجة إيجابية. سأتعامل معه دائماً.</p>
+        <p class="testi-text fr-text">Il m'a aidé à obtenir un visa Schengen en un temps record ! Le dossier était complet et le résultat positif. Je ferai toujours appel à lui.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">س</div>
+          <div>
+            <div class="testi-name ar">سناء الخطيب</div>
+            <div class="testi-name fr-text">Sanaa El Khatib</div>
+            <div class="testi-loc">&#127474;&#127462; Tétouan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <span class="section-tag ar">تواصل معنا</span>
+      <span class="section-tag fr-text">Contactez-nous</span>
+      <h2 class="section-title">
+        <span class="ar">جاهزون لمساعدتك 24/7 &#128640;</span>
+        <span class="fr-text">Prêts à vous aider 24/7 &#128640;</span>
+      </h2>
+      <p class="section-sub ar">لا تتردد في التواصل معنا عبر واتساب أو البريد الإلكتروني. ردّنا ضمان!</p>
+      <p class="section-sub fr-text">N'hésitez pas à nous contacter via WhatsApp ou par e-mail. Notre réponse est garantie !</p>
+      <div class="contact-items">
+        <a href="mailto:bouassab@gmail.com" class="contact-item">
+          &#128231; bouassab@gmail.com
+        </a>
+        <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="contact-item">
+          &#128241; <span style="direction:ltr;unicode-bidi:embed">+212 701 140 721</span>
+        </a>
+      </div>
+      <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" class="btn-wa-big">
+        &#128172;
+        <span class="ar-i">ابدأ المحادثة الآن</span>
+        <span class="fr-i">Démarrer la conversation maintenant</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>
+    <strong>&#9992; بوعصاب للسفر و السياحة | Bouassab Travel</strong><br>
+    <span style="margin-top:6px;display:block">
+      <span class="ar-i">جميع الحقوق محفوظة &copy; 2025 &mdash; </span>
+      <span class="fr-i">Tous droits réservés &copy; 2025 &mdash; </span>
+      <a href="mailto:bouassab@gmail.com">bouassab@gmail.com</a>
+      &nbsp;|&nbsp;
+      <a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" style="direction:ltr;display:inline-block">+212 701 140 721</a>
+    </span>
+  </p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/212701140721?text=Hello%20I%20am%20interested%20in%20your%20services" class="float-wa" target="_blank" aria-label="WhatsApp">&#128172;</a>
+
+<script>
+function setLang(lang) {
+  var body = document.body;
+  if (lang === 'fr') {
+    body.classList.add('fr');
+    body.setAttribute('lang','fr');
+    body.setAttribute('dir','ltr');
+    document.getElementById('btnFr').classList.add('active');
+    document.getElementById('btnAr').classList.remove('active');
+    document.title = 'Bouassab Travel | Agence de Voyage au Maroc';
+  } else {
+    body.classList.remove('fr');
+    body.setAttribute('lang','ar');
+    body.setAttribute('dir','rtl');
+    document.getElementById('btnAr').classList.add('active');
+    document.getElementById('btnFr').classList.remove('active');
+    document.title = 'بوعصاب للسفر و السياحة | Bouassab Travel';
+  }
+}
+
+(function() {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < els.length; i++) els[i].classList.add('visible');
+    return;
+  }
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  for (var i = 0; i < els.length; i++) obs.observe(els[i]);
+})();
+
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
